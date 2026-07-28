@@ -1,5 +1,5 @@
 
-# InsertAnywhere: Geometrically Grounded and Optics-Aware Video Object Insertion
+# [ECCV 2026] InsertAnywhere: Geometrically Grounded and Optics-Aware Video Object Insertion
 
 <!-- [![Hugging Face Paper](https://img.shields.io/badge/HuggingFace-Paper%20of%20the%20Day%20%231-orange)](https://huggingface.co/papers/2512.08269) -->
 [![arXiv](https://img.shields.io/badge/arXiv-2512.17504-b31b1b.svg)](https://arxiv.org/abs/2512.17504)
@@ -8,7 +8,7 @@
 > [Hoiyeong Jin†](https://myyzzzoooo.github.io/), [Hyojin Jang†](https://whit3snow.github.io/), [Junha Hyung†](https://junhahyung.github.io/), [Jeongho Kim†](https://scholar.google.co.kr/citations?user=4SCCBFwAAAAJ&hl=ko), [Kinam Kim](https://kinam0252.github.io/), [Dongjin Kim](https://k00dj-19.github.io/), [Huijin Choi](http://www.linkedin.com/in/huijin-choi-45490a13b), [Hyeonji Kim](https://www.linkedin.com/in/hyeonji-kim-200a3a169), and [Jaegul Choo](https://sites.google.com/site/jaegulchoo/)
 > 
 > **KAIST AI, SK Telecom**  
-> arXiv 2026. († indicates equal contribution)
+> ECCV 2026. († indicates equal contribution)
 
 ## 🎬 Teaser Video
 
