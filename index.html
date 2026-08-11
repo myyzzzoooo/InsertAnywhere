@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="description"
-        content="InsertAnywhere: Bridging 4D Scene Geometry and Diffusion Models for Realistic Video Object Insertion">
+        content="InsertAnywhere: Geometrically Grounded and Optics-Aware Video Object Insertion (ECCV 2026)">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>InsertAnywhere</title>
     <link rel="icon" type="image/png" href="static/images/fevicon-davian.png">
@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="./static/css/index.css">
 
     <!-- MathJax -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -79,6 +78,17 @@
 
         .publication-links .button {
             text-transform: none;
+        }
+
+        .venue-badge span {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            background: #eef4fd;
+            color: #0056b3;
+            border: 1px solid #b9d3f2;
+            font-weight: 700;
+            letter-spacing: 0.02em;
         }
 
         .concept-overview-caption p {
@@ -628,21 +638,25 @@
                         <h1 class="title is-1 publication-title">
                             <span
                                 style="background: linear-gradient(to right, #0056b3, #538ccd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">InsertAnywhere</span>:
-                                Bridging 4D Scene Geometry and Diffusion Models for Realistic Video Object Insertion
+                                Geometrically Grounded and Optics-Aware Video Object Insertion
                         </h1>
+                        <div class="is-size-4 has-text-centered venue-badge"
+                            style="margin-bottom: 0.6rem;">
+                            <span>ECCV 2026</span>
+                        </div>
                         <div class="is-size-5 publication-authors">
                             <span class="author-block"><a href="https://myyzzzoooo.github.io/" target="_blank"
                                     rel="noopener noreferrer">Hoiyeong
-                                    Jin*<sup>1</sup></a></span>,
+                                    Jin&dagger;<sup>1</sup></a></span>,
                             <span class="author-block"><a href="https://whit3snow.github.io/" target="_blank"
                                     rel="noopener noreferrer">Hyojin
-                                    Jang*<sup>1</sup></a></span>,
-                            <span class="author-block"><a href="https://scholar.google.co.kr/citations?user=4SCCBFwAAAAJ&hl=ko" target="_blank"
-                                    rel="noopener noreferrer">Jeongho
-                                    Kim*<sup>1</sup></a></span>,
+                                    Jang&dagger;<sup>1</sup></a></span>,
                             <span class="author-block"><a href="https://junhahyung.github.io/" target="_blank"
                                     rel="noopener noreferrer">Junha
-                                    Hyung<sup>1</sup></a></span>,
+                                    Hyung&dagger;<sup>1</sup></a></span>,
+                            <span class="author-block"><a href="https://scholar.google.co.kr/citations?user=4SCCBFwAAAAJ&hl=ko" target="_blank"
+                                    rel="noopener noreferrer">Jeongho
+                                    Kim&dagger;<sup>1</sup></a></span>,
                             <span class="author-block"><a href="https://kinam0252.github.io/" target="_blank"
                                     rel="noopener noreferrer">Kinam
                                     Kim<sup>1</sup></a></span>,
@@ -660,7 +674,7 @@
                         </div>
                         <div class="is-size-6 has-text-centered"
                             style="margin-top: 0.25rem; margin-bottom: 0.25rem; color: #666;">
-                            * equal contribution
+                            &dagger; equal contribution
                         </div>
                         <div class="is-size-5 has-text-centered"
                             style="margin-bottom: 0.75rem; color: #666;">
@@ -896,12 +910,12 @@
                     <h2 class="title is-3">Abstract</h2>
                     <div class="content has-text-justified">
                         <p>
-                            Recent advances in diffusion-based video generation have opened new possibilities for controllable video editing, yet realistic video object insertion (VOI) remains challenging due to limited 4D scene understanding and inadequate handling of occlusion and lighting effects.
-                            We present a new VOI framework, <strong>InsertAnywhere</strong>, that achieves geometrically consistent object placement and appearance-faithful video synthesis.
-                            Our <strong>InsertAnywhere</strong> begins with a 4D-aware mask generation module that reconstructs the scene’s geometry and propagates user-specified object placement across frames while maintaining temporal coherence and occlusion consistency.
-                            Building upon this spatial foundation, we extend a diffusion-based video generation model to jointly synthesize the inserted object and its surrounding local variations such as illumination and shading.
-                            To enable supervised training, we introduce ROSE++, an illumination-aware synthetic dataset constructed by transforming the ROSE object-removal dataset into triplets of object-removed video, object-present video, and a VLM-generated reference image.
-                            Through extensive experiments, we demonstrate that our framework produces geometrically plausible and visually coherent object insertions across diverse real-world scenarios, significantly outperforming existing research and commercial models.
+                            Recent advances in diffusion models have enabled impressive video editing capabilities, yet production-grade Video Object Insertion (VOI) remains challenging due to inadequate 4D scene understanding and a lack of proper optical interactions, such as shadows and reflections.
+                            To address these limitations, we present <strong>InsertAnywhere</strong>, a comprehensive VOI framework that achieves geometrically grounded object placement and optics-aware video synthesis.
+                            Our approach first leverages a <strong>4D-aware mask generation module</strong> that allows users to anchor an object's 3D pose in a single frame. The framework automatically propagates this placement across the video, accurately handling local scene dynamics and occlusions.
+                            To synthesize realistic physical lighting interactions, we introduce <strong>Optics-Aware Representation Alignment</strong>, a novel strategy that utilizes an extended mask to guide feature extraction, enabling optical effects to seamlessly extend beyond the inserted object's boundary.
+                            Finally, to overcome the lack of training data for such phenomena, we construct and open-source <strong>ROSE++</strong>, a specialized quadruplet dataset tailored for the supervised learning of optical effects.
+                            Extensive experiments demonstrate that <strong>InsertAnywhere</strong> produces geometrically plausible and photometrically realistic insertions in complex real-world scenarios, significantly outperforming existing research and commercial generative tools.
                         </p>
                     </div>
                     <!-- Thumbnail Video -->
@@ -940,11 +954,35 @@
                             </div>
 
                             <figcaption class="has-text-justified" style="margin-top: 0.5rem; color: #666; font-style: normal;">
-                                InsertAnywhere is a two-stage VOI framework that uses 4D scene reconstruction to generate a user controllable and geometrically consistent mask, which then conditions a diffusion model fine-tuned on ROSE++ to synthesize illumination-aware object insertions.
+                                4D reconstruction and scene flow propagate a single user-specified 3D placement into a geometrically grounded mask sequence, which then conditions our optics-aware video synthesis.
                             </figcaption>
                         </figure>
                     </div>
 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Architecture Section -->
+    <section class="section" id="architecture" style="padding-top: 2rem;">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column is-five-sixths">
+                    <h2 class="title is-3 simulation-title">Optics-Aware Representation Alignment</h2>
+                    <div class="content" style="margin-bottom: 2rem;">
+                        <figure>
+                            <div style="display: inline-block; background-color: #fff; padding: 1rem; border-radius: 10px;
+                  box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 0rem 0;">
+                                <img src="./static/images/InsertAnywhere_architecture.png" alt="Model architecture"
+                                    style="display: block; width: 100%; height: auto; border-radius: 8px;" />
+                            </div>
+
+                            <figcaption class="has-text-justified" style="margin-top: 0.5rem; color: #666; font-style: normal;">
+                                (a) An <strong>extended mask</strong>, obtained by thresholding target &minus; source, covers the object together with the optical effects it casts. (b) An <strong>align loss</strong> pulls the context representation toward the extended one, letting shadows and reflections extend beyond the object boundary.
+                            </figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
         </div>
@@ -966,7 +1004,7 @@
                             </div>
 
                             <figcaption style="margin-top: 0.5rem; color: #666; font-style: normal;">
-                                <strong>ROSE++ Dataset </strong>ROSE++ is a synthetic, illumination-aware dataset designed to support supervised Video Object Insertion (VOI) by providing all four essential components, object-removed videos, object-present videos, object masks, and clean reference object images. By enriching the original ROSE dataset with a VLM-based object retrieval process, ROSE++ delivers context-consistent and high-quality reference images, making it well-suited for VOI.
+                                <strong>ROSE++ </strong>is a <strong>quadruplet</strong> dataset built from ROSE — source video, target video, object mask video, and reference image. Reference images are synthesized by an image editing model and filtered by <strong>DINO-guided rejection sampling</strong>.
                             </figcaption>
                         </figure>
                     </div>
@@ -1190,12 +1228,13 @@
                     <h2 class="title is-3 comparison-title">Quantitative Results</h2>
                     <div class="content has-text-centered">
                         <p style="margin-bottom: 2rem; color: #666;">
-                            <strong> Quantitative results. </strong> Our method consistently outperforms prior work across all quantitative metrics, achieving the highest subject consistency, background preservation, motion smoothness, and imaging quality on our VOIBench benchmarks.
+                            On <strong>VOIBench</strong> (200 clips), our method outperforms both commercial and open-source baselines on nearly every metric.
+                        </p>
                     </div>
 
                     <div class="content" style="margin-bottom: 2rem;">
                         <figure>
-                            <img src="static/images/InsertAnywhere_quantitative.png" alt="Quantitative Results"
+                            <img src="static/images/InsertAnywhere_quantitative_v2.png" alt="Quantitative Results"
                                 style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
                         </figure>
                     </div>
@@ -1220,24 +1259,24 @@
                     <h2 class="title is-3 comparison-title">Ablation Study</h2>
                     <div class="content has-text-centered">
                         <p style="margin-bottom: 2rem; color: #666;">
-                            <strong> Ablation Qualitative Results. </strong> Camera-only masking fails to preserve the original scene under occlusions. Adding our 4D geometry-aware mask resolves most occlusion issues but still lacks strong object fidelity. First-frame inpainting improves identity consistency, yet temporal artifacts remain. With ROSE++ fine-tuning, the model produces natural lighting and shadows, and combining all components delivers the best geometric accuracy and fidelity.
+                            Sequentially adding our components progressively improves occlusion handling, object fidelity, and optics-aware generation.
                         </p>
                     </div>
 
-                    
+
                     <div class="content" style="margin-bottom: 2rem;">
                         <figure>
-                            <img src="static/images/InsertAnywhere_ablation.png" alt="Quantitative Results"
+                            <img src="static/images/InsertAnywhere_ablation_v2.png" alt="Ablation qualitative results"
                                 style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
                         </figure>
                     </div>
                     <div class="content has-text-centered">
                         <p style="margin-bottom: 2rem; color: #666;">
-                            <strong> Ablation Quantitative Results. </strong>Each component incrementally improves occlusion handling, object fidelity, and temporal stability, with earlier configurations suffering from identity drift and background distortion. Our full model combines all strengths to produce the most consistent and visually coherent insertions across the entire video sequence.
+                            Each component contributes, with the align loss giving the largest gain in imaging quality.
                         </p>
                     </div>
                     <figure>
-                        <img src="static/images/InsertAnywhere_ablation_quan.png" alt="Quantitative Results"
+                        <img src="static/images/InsertAnywhere_ablation_quan_v2.png" alt="Ablation quantitative results"
                             style="width:100%;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
                     </figure>
 
@@ -1248,15 +1287,35 @@
         </div>
     </section>
 
+    <!-- BibTeX -->
+    <section class="section" id="bibtex" style="padding-top: 0.5rem;">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column is-five-sixths">
+                    <h2 class="title is-3 comparison-title">BibTeX</h2>
+                    <pre style="background: #f8f9fa; border-radius: 12px; padding: 1.25rem; overflow-x: auto;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 0.9rem; color: #2c3e50;"><code>@misc{jin2026insertanywheregeometricallygroundedopticsaware,
+      title={InsertAnywhere: Geometrically Grounded and Optics-Aware Video Object Insertion},
+      author={Hoiyeong Jin and Hyojin Jang and Junha Hyung and Jeongho Kim and Kinam Kim and Dongjin Kim and Huijin Choi and Hyeonji Kim and Jaegul Choo},
+      year={2026},
+      eprint={2512.17504},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2512.17504},
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Acknowledgement, Footer -->
     <footer class="footer custom-footer">
         <div class="content has-text-centered" style="color: #666;">
             <p style="margin-bottom: 0.5rem;">
-                <!-- TODO -->
-                KAIST AI |
-                <a href="" target="_blank" rel="noopener">arXiv</a>
+                KAIST AI &nbsp;·&nbsp; SK Telecom |
+                <a href="https://arxiv.org/abs/2512.17504" target="_blank" rel="noopener">arXiv</a>
                 &nbsp;·&nbsp;
-                <a href="" target="_blank" rel="noopener">Code</a>
+                <a href="https://github.com/myyzzzoooo/InsertAnywhere" target="_blank" rel="noopener">Code</a>
                 <!-- &nbsp;·&nbsp;
                 <a href="" target="_blank" rel="noopener">Project Page</a> -->
             </p>
