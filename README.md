@@ -23,13 +23,12 @@ https://github.com/user-attachments/assets/6771c717-c6bf-45b3-aeda-410b3d210c0b
 If you use this dataset or code in your research, please cite our paper:
 
 ```bibtex
-@misc{jin2026insertanywheregeometricallygroundedopticsaware,
-      title={InsertAnywhere: Geometrically Grounded and Optics-Aware Video Object Insertion}, 
-      author={Hoiyeong Jin and Hyojin Jang and Junha Hyung and Jeongho Kim and Kinam Kim and Dongjin Kim and Huijin Choi and Hyeonji Kim and Jaegul Choo},
-      year={2026},
-      eprint={2512.17504},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2512.17504}, 
+@inproceedings{jin2026insertanywhere,
+  title={Insertanywhere: Geometrically grounded and optics-aware video object insertion},
+  author={Jin, Hoiyeong and Jang, Hyojin and Hyung, Junha and Kim, Jeongho and Kim, Kinam and Kim, Dongjin and Choi, Huijin and Kim, Hyeonji and Choo, Jaegul},
+  booktitle={European Conference on Computer Vision},
+  pages={38--54},
+  year={2026},
+  organization={Springer}
 }
 ```
